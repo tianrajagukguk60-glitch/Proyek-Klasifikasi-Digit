@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Klasifikasi Digit Tulisan Tangan - Kelompok 4</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.2/dist/css/tabler.min.css" />
+  <style>
+    :root {
+      --surface: rgba(255, 255, 255, 0.98);
+      --ink-main: #1e293b;
+      --ink-muted: #64748b;
+      --border-soft: #e2e8f0;
+      --accent: #3b7ea1;
+      --accent-hover: #2f6885;
+      --auto-bg: #f0faf4;
+      --auto-border: #bfe3ce;
+      --auto-ink: #246342;
+      --manual-bg: #fffaf0;
+      --manual-border: #ebd8ab;
+      --manual-ink: #7a5c28;
+      --error-bg: #fff7f5;
+      --error-border: #f2c5ba;
+      --error-ink: #8f3b2b;
+      --error-badge-bg: #fce5df;
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeUpSoft {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes digitPopSoft {
+      from {
+        opacity: 0.5;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    body {
+      background-color: #f7faff;
+      background-image:
+        radial-gradient(at 14% 10%, rgba(56, 189, 248, 0.14) 0px, transparent 50%),
+        radial-gradient(at 86% 16%, rgba(45, 212, 191, 0.12) 0px, transparent 48%),
+        radial-gradient(at 50% 95%, rgba(125, 211, 252, 0.12) 0px, transparent 52%),
+        radial-gradient(#cbd5e1 0.9px, transparent 0.9px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      color: var(--ink-main);
+    }
+
+    .single-col-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .focused-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      backdrop-filter: blur(6px);
+      animation: fadeUpSoft 0.28s var(--ease-soft) both;
+    }
+
+    .error-notif-card {
+      background: var(--error-bg);
+      border: 1.5px solid var(--error-border);
+      border-radius: 16px;
+      box-shadow: 0 8px 22px rgba(143, 59, 43, 0.06);
+      animation: fadeUpSoft 0.24s var(--ease-soft) both;
+    }
+
+    .error-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--error-badge-bg);
+      color: var(--error-ink);
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .welcome-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.99) 0%, rgba(240, 249, 255, 0.98) 100%);
+      border: 1px solid #cfe3f3;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(59, 126, 161, 0.07);
+      animation: fadeUpSoft 0.28s var(--ease-soft) both;
+    }
+
+    .guide-step-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      height: 100%;
+      transition: transform 0.2s var(--ease-soft), border-color 0.2s var(--ease-soft);
+    }
+
+    .guide-step-box:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+    }
+
+    .guide-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #e3f1f8;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .mode-switch-group .btn {
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .mode-switch-group .btn.active-mode {
+      background-color: #e3f1f8;
+      border-color: #9ec5db;
+      color: var(--accent-hover);
+    }
+
+    .upload-box {
+      background: #fafcff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 1.15rem;
+      transition: border-color 0.2s var(--ease-soft), background-color 0.2s var(--ease-soft);
+    }
+
+    .upload-box:focus-within {
+      border-color: var(--accent);
+      background: #f5fafe;
+    }
+
+    .draw-pad-wrap {
+      background: #fafcff;
+      border: 1.5px solid #dbe4ef;
+      border-radius: 12px;
+      padding: 1rem;
+      animation: fadeUpSoft 0.22s var(--ease-soft) both;
+    }
+
+    .digit-canvas {
+      width: 220px;
+      height: 220px;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      cursor: crosshair;
+      touch-action: none;
+      display: block;
+      margin: 0 auto;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .result-banner {
+      background: #fafcff;
+      border: 1.5px solid #dbe4ef;
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
+    }
+
+    .result-active {
+      animation: fadeUpSoft 0.3s var(--ease-soft) both;
+    }
+
+    .result-auto {
+      background: var(--auto-bg);
+      border-color: var(--auto-border);
+    }
+
+    .result-manual {
+      background: var(--manual-bg);
+      border-color: var(--manual-border);
+    }
+
+    .digit-box {
+      width: 108px;
+      height: 108px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: var(--ink-main);
+      font-size: 3.75rem;
+      font-weight: 800;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      animation: digitPopSoft 0.32s var(--ease-soft) both;
+    }
+
+    .result-auto .digit-box {
+      border-color: #86cfa5;
+      color: var(--auto-ink);
+    }
+
+    .result-manual .digit-box {
+      border-color: #dfc382;
+      color: var(--manual-ink);
+    }
+
+    .progress-bar {
+      transition: width 0.45s var(--ease-soft);
+    }
+
+    .badge-soft-auto {
+      background-color: #dcf2e6;
+      color: var(--auto-ink);
+      border: 1px solid var(--auto-border);
+    }
+
+    .badge-soft-manual {
+      background-color: #faefd7;
+      color: var(--manual-ink);
+      border: 1px solid var(--manual-border);
+    }
+
+    .btn {
+      transition: transform 0.16s var(--ease-soft), background-color 0.2s var(--ease-soft), border-color 0.2s var(--ease-soft);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-focus {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+
+    .btn-focus:hover,
+    .btn-focus:focus {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .inline-confirm-box {
+      background-color: #fffaf0;
+      border: 1px solid var(--manual-border);
+      border-radius: 10px;
+      padding: 0.35rem 0.6rem;
+      animation: fadeUpSoft 0.2s var(--ease-soft) both;
+    }
+
+    .table tbody tr {
+      transition: background-color 0.16s var(--ease-soft);
+    }
+
+    .table thead th {
+      background-color: #f8fafc;
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .page-footer-note {
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page py-4">
+    <div class="container-xl">
+      <div class="single-col-wrap">
+        <!-- Header Ringkas -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <div class="small fw-semibold text-uppercase" style="color: var(--accent); letter-spacing: 0.06em;">
+              Kelompok 4
+            </div>
+            <h1 class="h2 fw-bold mb-0">Klasifikasi Digit (0–9)</h1>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button
+              type="button"
+              id="btnBukaPanduan"
+              class="btn btn-sm bg-white text-secondary border d-none"
+              onclick="togglePanduan(true)"
+            >
+              Panduan Pakai
+            </button>
+            <span class="badge bg-white text-secondary border px-3 py-2 shadow-xs" title="Keyakinan di atas batas ini diproses otomatis">
+              Ambang Otomatis: {{ "%.0f"|format(threshold * 100) }}% ({{ "%.2f"|format(threshold) }})
+            </span>
+          </div>
+        </div>
+
+        <!-- Notifikasi Gagal Diproses di Dalam Web -->
+        {% if error %}
+        <div id="notifGagal" class="card error-notif-card mb-3" role="alert">
+          <div class="card-body py-3 px-4 d-flex justify-content-between align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <span class="error-icon-box">!</span>
+              <div>
+                <div class="small fw-bold text-uppercase" style="color: var(--error-ink); letter-spacing: 0.05em;">
+                  Gagal Diproses
+                </div>
+                <div class="fw-semibold" style="color: var(--ink-main);">{{ error }}</div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn-close"
+              aria-label="Tutup notifikasi"
+              onclick="tutupNotifGagal()"
+            ></button>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Notifikasi Selamat Datang, Fungsi & Tutorial di Dalam Web -->
+        <div id="panelPanduan" class="card welcome-card mb-4">
+          <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <div>
+                <span class="badge mb-1" style="background: #e3f1f8; color: var(--accent);">Selamat Datang</span>
+                <h2 class="h3 fw-bold mb-1">Fungsi &amp; Cara Menggunakan Aplikasi</h2>
+                <p class="text-secondary mb-0">
+                  Aplikasi ini berfungsi membaca satu digit angka tulisan tangan (<strong>0–9</strong>), menghitung tingkat keyakinan model, menandai status <strong>Otomatis</strong> atau <strong>Perlu dicek manual</strong> berdasarkan ambang {{ "%.0f"|format(threshold * 100) }}%, serta menyimpan riwayatnya ke SQLite.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="btn-close"
+                aria-label="Sembunyikan panduan"
+                onclick="togglePanduan(false)"
+              ></button>
+            </div>
+
+            <div class="row g-2 mt-2">
+              <div class="col-md-4">
+                <div class="guide-step-box d-flex align-items-start">
+                  <span class="guide-num">1</span>
+                  <div>
+                    <div class="fw-semibold small">Pilih atau Gambar Digit</div>
+                    <div class="text-secondary small">Unggah file JPG/JPEG/PNG atau gambar langsung di kanvas satu angka (0–9).</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="guide-step-box d-flex align-items-start">
+                  <span class="guide-num">2</span>
+                  <div>
+                    <div class="fw-semibold small">Cek Hasil &amp; Keyakinan</div>
+                    <div class="text-secondary small">Tekan prediksi lalu lihat angka terbaca, persentase keyakinan, dan statusnya.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="guide-step-box d-flex align-items-start">
+                  <span class="guide-num">3</span>
+                  <div>
+                    <div class="fw-semibold small">Pantau atau Reset Log</div>
+                    <div class="text-secondary small">Riwayat otomatis tercatat di tabel bawah dan bisa dikosongkan lewat Reset.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Utama: Unggah / Kanvas lalu Hasil -->
+        <div class="card focused-card mb-4">
+          <div class="card-body p-4">
+            <form id="formPrediksi" action="/predict" method="POST" enctype="multipart/form-data">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <span class="fw-semibold small text-secondary">Sumber Citra Digit:</span>
+                <div class="btn-group mode-switch-group" role="group" aria-label="Pilih sumber gambar">
+                  <button
+                    type="button"
+                    id="btnModeUpload"
+                    class="btn btn-sm bg-white border active-mode"
+                    onclick="pilihModeInput('upload')"
+                  >
+                    Unggah File
+                  </button>
+                  <button
+                    type="button"
+                    id="btnModeKanvas"
+                    class="btn btn-sm bg-white border"
+                    onclick="pilihModeInput('kanvas')"
+                  >
+                    Gambar di Kanvas
+                  </button>
+                </div>
+              </div>
+
+              <!-- Mode 1: Unggah File -->
+              <div id="areaUpload" class="upload-box mb-3">
+                <label for="fileInput" class="form-label fw-semibold mb-1">
+                  Pilih Gambar Digit (JPG, JPEG, PNG)
+                </label>
+                <input
+                  type="file"
+                  name="file"
+                  id="fileInput"
+                  class="form-control bg-white"
+                  accept=".png,.jpg,.jpeg"
+                  required
+                  onchange="tampilkanPreview(event)"
+                />
+                <div class="form-text mt-1">
+                  Unggah citra satu digit angka (0–9), lalu klik tombol prediksi di bawah.
+                </div>
+
+                {% if hasil and hasil.img_data %}
+                <div class="text-center mt-3 pt-3 border-top">
+                  <img
+                    id="previewImg"
+                    class="img-thumbnail rounded-3"
+                    style="max-width: 150px; max-height: 150px;"
+                    src="data:image/jpeg;base64,{{ hasil.img_data }}"
+                    alt="Pratinjau gambar digit"
+                  />
+                  {% if hasil.nama_file is defined and hasil.nama_file %}
+                  <div class="small text-secondary mt-1">File: <strong>{{ hasil.nama_file }}</strong></div>
+                  {% endif %}
+                </div>
+                {% else %}
+                <div class="text-center mt-3">
+                  <img
+                    id="previewImg"
+                    class="img-thumbnail rounded-3"
+                    style="max-width: 150px; max-height: 150px; display: none;"
+                    alt="Pratinjau gambar digit"
+                  />
+                </div>
+                {% endif %}
+              </div>
+
+              <!-- Mode 2: Kanvas Gambar di Browser -->
+              <div id="areaKanvas" class="draw-pad-wrap mb-3 d-none">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="fw-semibold small">Tulis Satu Angka (0–9) di Kanvas</span>
+                  <button
+                    type="button"
+                    class="btn btn-sm bg-white border text-secondary"
+                    onclick="bersihkanKanvas()"
+                  >
+                    Hapus Kanvas
+                  </button>
+                </div>
+
+                <canvas id="digitCanvas" width="220" height="220" class="digit-canvas"></canvas>
+
+                <div class="small text-secondary text-center mt-2">
+                  Gunakan mouse atau sentuhan jari untuk menggambar satu digit yang jelas.
+                </div>
+                <div id="pesanKanvasKosong" class="small text-center fw-semibold mt-1 d-none" style="color: var(--error-ink);">
+                  Gambar angka terlebih dahulu di kanvas sebelum menekan prediksi.
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-focus w-100 py-2">
+                Prediksi Digit Sekarang
+              </button>
+            </form>
+
+            <!-- Hasil Prediksi Menonjol -->
+            <div class="result-banner mt-4 {% if hasil %}result-active {% if hasil.status == 'otomatis' %}result-auto{% else %}result-manual{% endif %}{% endif %}">
+              {% if hasil %}
+                {% set pct = (hasil.keyakinan * 100) %}
+                <div class="d-flex flex-column flex-sm-row align-items-center gap-4">
+                  <div class="digit-box">{{ hasil.prediksi }}</div>
+                  <div class="flex-grow-1 w-100 text-center text-sm-start">
+                    <div class="small fw-semibold text-uppercase text-secondary" style="letter-spacing: 0.05em;">
+                      Hasil Prediksi Model
+                    </div>
+                    <div class="fs-3 fw-bold my-1">
+                      Digit {{ hasil.prediksi }}
+                      <span class="ms-2 text-secondary fw-semibold">• {{ "%.2f"|format(pct) }}%</span>
+                    </div>
+
+                    <div class="progress progress-md mb-3" style="max-width: 360px; background-color: rgba(100, 116, 139, 0.14);">
+                      <div
+                        class="progress-bar {% if hasil.status == 'otomatis' %}bg-success{% else %}bg-warning{% endif %}"
+                        role="progressbar"
+                        data-pct="{{ '%.1f'|format(pct) }}"
+                        aria-valuenow="{{ '%.1f'|format(pct) }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      ></div>
+                    </div>
+
+                    {% if hasil.status == 'otomatis' %}
+                      <span class="badge badge-soft-auto px-3 py-2">
+                        STATUS: OTOMATIS (&ge; {{ "%.0f"|format(threshold * 100) }}%)
+                      </span>
+                    {% else %}
+                      <span class="badge badge-soft-manual px-3 py-2">
+                        STATUS: PERLU DICEK MANUAL (&lt; {{ "%.0f"|format(threshold * 100) }}%)
+                      </span>
+                    {% endif %}
+                  </div>
+                </div>
+              {% else %}
+                <div class="d-flex flex-column flex-sm-row align-items-center gap-3 py-1">
+                  <div class="digit-box text-secondary">?</div>
+                  <div class="text-center text-sm-start">
+                    <div class="fw-bold fs-4 mb-1">Hasil Prediksi</div>
+                    <div class="text-secondary">
+                      Angka prediksi, tingkat keyakinan, dan status verifikasi akan tampil menonjol di sini setelah gambar diproses.
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Riwayat Log SQLite -->
+        <div class="card focused-card">
+          <div class="card-header bg-transparent d-flex flex-wrap justify-content-between align-items-center gap-2 py-3">
+            <h2 class="card-title fw-bold mb-0">Riwayat Prediksi</h2>
+            <div class="card-actions d-flex flex-wrap align-items-center gap-2">
+              <span class="badge bg-secondary-lt text-secondary">{{ logs|length }}/20</span>
+
+              <button
+                type="button"
+                id="btnBukaReset"
+                class="btn btn-sm btn-outline-secondary"
+                onclick="toggleKonfirmasiReset(true)"
+              >
+                Reset
+              </button>
+
+              <form
+                action="/reset-logs"
+                method="POST"
+                id="formKonfirmasiReset"
+                class="inline-confirm-box d-none align-items-center gap-2 m-0"
+              >
+                <span class="small fw-semibold" style="color: var(--manual-ink);">Hapus semua riwayat?</span>
+                <button type="submit" class="btn btn-sm btn-danger py-0 px-2">Ya</button>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-secondary py-0 px-2"
+                  onclick="toggleKonfirmasiReset(false)"
+                >
+                  Batal
+                </button>
+              </form>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table card-table table-vcenter text-nowrap mb-0">
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>File</th>
+                  <th>Prediksi</th>
+                  <th>Keyakinan</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in logs %}
+                <tr>
+                  <td class="text-secondary">{{ row[0] }}</td>
+                  <td>{{ row[1] }}</td>
+                  <td class="fw-bold">{{ row[2] }}</td>
+                  <td>{{ "%.1f"|format(row[3] * 100) }}%</td>
+                  <td>
+                    {% if row[4] == 'otomatis' %}
+                      <span class="badge badge-soft-auto">Otomatis</span>
+                    {% else %}
+                      <span class="badge badge-soft-manual">Perlu dicek manual</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% else %}
+                <tr>
+                  <td colspan="5" class="text-center text-secondary py-3">
+                    Belum ada riwayat prediksi.
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <footer class="page-footer-note">
+          Klasifikasi Digit Tulisan Tangan (0–9) • Kelompok 4
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.8.2/dist/js/tabler.min.js"></script>
+  <script>
+    let modeInputAktif = 'upload';
+    let kanvasTerisi = false;
+    let sedangMenggambar = false;
+    let titikTerakhir = null;
+
+    function initKanvas() {
+      const canvas = document.getElementById('digitCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      bersihkanKanvas();
+
+      function ambilKoordinat(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      }
+
+      function mulaiGoresan(e) {
+        e.preventDefault();
+        sedangMenggambar = true;
+        titikTerakhir = ambilKoordinat(e);
+        ctx.beginPath();
+        ctx.arc(titikTerakhir.x, titikTerakhir.y, 9, 0, Math.PI * 2);
+        ctx.fillStyle = '#111827';
+        ctx.fill();
+        kanvasTerisi = true;
+        sembunyikanPesanKanvas();
+      }
+
+      function tarikGoresan(e) {
+        if (!sedangMenggambar) return;
+        e.preventDefault();
+        const titikBaru = ambilKoordinat(e);
+        ctx.beginPath();
+        ctx.moveTo(titikTerakhir.x, titikTerakhir.y);
+        ctx.lineTo(titikBaru.x, titikBaru.y);
+        ctx.strokeStyle = '#111827';
+        ctx.lineWidth = 18;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+        titikTerakhir = titikBaru;
+        kanvasTerisi = true;
+      }
+
+      function akhiriGoresan() {
+        sedangMenggambar = false;
+        titikTerakhir = null;
+      }
+
+      canvas.addEventListener('mousedown', mulaiGoresan);
+      canvas.addEventListener('mousemove', tarikGoresan);
+      window.addEventListener('mouseup', akhiriGoresan);
+
+      canvas.addEventListener('touchstart', mulaiGoresan, { passive: false });
+      canvas.addEventListener('touchmove', tarikGoresan, { passive: false });
+      window.addEventListener('touchend', akhiriGoresan);
+    }
+
+    function bersihkanKanvas() {
+      const canvas = document.getElementById('digitCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      kanvasTerisi = false;
+    }
+
+    function sembunyikanPesanKanvas() {
+      const msg = document.getElementById('pesanKanvasKosong');
+      if (msg) msg.classList.add('d-none');
+    }
+
+    function pilihModeInput(mode) {
+      modeInputAktif = mode;
+      const areaUpload = document.getElementById('areaUpload');
+      const areaKanvas = document.getElementById('areaKanvas');
+      const btnUpload = document.getElementById('btnModeUpload');
+      const btnKanvas = document.getElementById('btnModeKanvas');
+      const fileInput = document.getElementById('fileInput');
+
+      sembunyikanPesanKanvas();
+
+      if (mode === 'kanvas') {
+        areaUpload.classList.add('d-none');
+        areaKanvas.classList.remove('d-none');
+        btnKanvas.classList.add('active-mode');
+        btnUpload.classList.remove('active-mode');
+        if (fileInput) fileInput.required = false;
+      } else {
+        areaKanvas.classList.add('d-none');
+        areaUpload.classList.remove('d-none');
+        btnUpload.classList.add('active-mode');
+        btnKanvas.classList.remove('active-mode');
+        if (fileInput) fileInput.required = true;
+      }
+    }
+
+    function tampilkanPreview(event) {
+      const input = event.target;
+      const preview = document.getElementById('previewImg');
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          preview.src = e.target.result;
+          preview.style.display = 'inline-block';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function tutupNotifGagal() {
+      const notif = document.getElementById('notifGagal');
+      if (notif) {
+        notif.classList.add('d-none');
+      }
+    }
+
+    function togglePanduan(tampilkan) {
+      const panel = document.getElementById('panelPanduan');
+      const btnBuka = document.getElementById('btnBukaPanduan');
+      if (tampilkan) {
+        panel.classList.remove('d-none');
+        btnBuka.classList.add('d-none');
+        sessionStorage.setItem('notifSudahMuncul', '0');
+      } else {
+        panel.classList.add('d-none');
+        btnBuka.classList.remove('d-none');
+        sessionStorage.setItem('notifSudahMuncul', '1');
+      }
+    }
+
+    function toggleKonfirmasiReset(tampilkan) {
+      const btnBuka = document.getElementById('btnBukaReset');
+      const boxKonfirmasi = document.getElementById('formKonfirmasiReset');
+      if (tampilkan) {
+        btnBuka.classList.add('d-none');
+        boxKonfirmasi.classList.remove('d-none');
+        boxKonfirmasi.classList.add('d-flex');
+      } else {
+        boxKonfirmasi.classList.add('d-none');
+        boxKonfirmasi.classList.remove('d-flex');
+        btnBuka.classList.remove('d-none');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      initKanvas();
+
+      const formPrediksi = document.getElementById('formPrediksi');
+      if (formPrediksi) {
+        formPrediksi.addEventListener('submit', function (e) {
+          if (modeInputAktif !== 'kanvas') return;
+
+          const msg = document.getElementById('pesanKanvasKosong');
+          if (!kanvasTerisi) {
+            e.preventDefault();
+            if (msg) msg.classList.remove('d-none');
+            return;
+          }
+
+          e.preventDefault();
+          const canvas = document.getElementById('digitCanvas');
+          const fileInput = document.getElementById('fileInput');
+          canvas.toBlob(function (blob) {
+            if (!blob || !fileInput) return;
+            const fileKanvas = new File([blob], 'kanvas_digit.png', { type: 'image/png' });
+            const dt = new DataTransfer();
+            dt.items.add(fileKanvas);
+            fileInput.files = dt.files;
+            formPrediksi.submit();
+          }, 'image/png');
+        });
+      }
+
+      const panel = document.getElementById('panelPanduan');
+      const btnBuka = document.getElementById('btnBukaPanduan');
+      if (sessionStorage.getItem('notifSudahMuncul') === '1') {
+        if (panel) panel.classList.add('d-none');
+        if (btnBuka) btnBuka.classList.remove('d-none');
+      } else {
+        sessionStorage.setItem('notifSudahMuncul', '1');
+      }
+
+      requestAnimationFrame(function () {
+        document.querySelectorAll('.progress-bar[data-pct]').forEach(function (bar) {
+          const val = parseFloat(bar.getAttribute('data-pct'));
+          if (!Number.isNaN(val)) {
+            bar.style.width = Math.max(0, Math.min(100, val)) + '%';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

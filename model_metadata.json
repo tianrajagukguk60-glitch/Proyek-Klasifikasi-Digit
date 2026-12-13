@@ -1,0 +1,11 @@
+{
+  "threshold": 0.55,
+  "input_shape": [
+    1,
+    64
+  ],
+  "feature_range": [
+    0,
+    16
+  ]
+}
