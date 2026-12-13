@@ -102,51 +102,87 @@ Data tulisan tangan kelompok menggunakan kode anonim P01 sampai P10.
 6. **Implementasi Aplikasi:** Mengintegrasikan model ke aplikasi web menggunakan Flask.
 7. **Pengujian:** Menguji prediksi gambar, tingkat keyakinan, dan penyimpanan riwayat.
 
-## 8. Struktur Proyek
+
+## 8. Struktur Repository
 
 ```text
-Proyek-Klasifikasi-Digit/
+Proyek-Kelompok-4/
 │
 ├── dataset/
 │   ├── raw/
 │   └── processed/
 │
+├── experiments/
+│   ├── cek_data.py
+│   ├── cek_gambar.py
+│   ├── main.py
+│   ├── model_14.py
+│   ├── model_perbaikan.py
+│   ├── praproses_k4.py
+│   └── visualisasi.py
+│
+├── images/
+│   ├── L4_analisis_load_digits.png
+│   ├── L4_analisis_tulisan_sendiri.png
+│   └── Perbaikan_analisis_tulisan_sendiri.png
+│
 ├── templates/
 │   └── index.html
 │
+├── .gitignore
+├── README.md
 ├── app.py
-├── main.py
-├── praproses_k4.py
-├── preprocessing_final.py
-├── model_l4.py
-├── model_perbaikan.py
-├── visualisasi.py
-├── cek_data.py
-├── cek_gambar.py
-├── model_mlp_final.pkl
 ├── model_metadata.json
-├── log_prediksi.db
-├── requirements.txt
-└── README.md
+├── model_mlp_final.pkl
+├── preprocessing_final.py
+└── requirements.txt
 ```
 
-## 9. Fungsi File Utama
+## 9. Fungsi File dan Folder
+
+### Folder
+
+| Folder | Fungsi |
+|---|---|
+| `dataset/` | Menyimpan seluruh data yang digunakan dalam proyek. |
+| `dataset/raw/` | Menyimpan gambar tulisan tangan sebelum preprocessing. |
+| `dataset/processed/` | Menyimpan hasil pengolahan gambar setelah preprocessing. |
+| `experiments/` | Menyimpan kode eksperimen, pemeriksaan data, preprocessing, dan pengembangan model. |
+| `images/` | Menyimpan gambar visualisasi hasil eksperimen dan evaluasi model. |
+| `templates/` | Menyimpan file HTML untuk tampilan aplikasi web. |
+
+### File Eksperimen
 
 | File | Fungsi |
 |---|---|
-| `main.py` | Menjalankan preprocessing data tulisan tangan. |
-| `praproses_k4.py` | Berisi fungsi preprocessing tahap awal. |
-| `preprocessing_final.py` | Mengolah gambar menjadi fitur 8×8 piksel. |
-| `model_l4.py` | Melakukan eksperimen dan evaluasi awal model. |
-| `model_perbaikan.py` | Melakukan tuning MLP, augmentasi, evaluasi, dan menyimpan model final. |
-| `app.py` | Menjalankan aplikasi web untuk prediksi digit. |
-| `visualisasi.py` | Menampilkan visualisasi data dan hasil eksperimen. |
-| `cek_data.py` | Memeriksa data yang digunakan. |
-| `cek_gambar.py` | Memeriksa gambar yang digunakan. |
-| `model_mlp_final.pkl` | Menyimpan model MLP final. |
-| `model_metadata.json` | Menyimpan informasi model dan ambang keyakinan. |
-| `log_prediksi.db` | Menyimpan riwayat prediksi menggunakan SQLite. |
-| `requirements.txt` | Berisi daftar library yang diperlukan. |
+| `cek_data.py` | Memeriksa data yang digunakan dalam proyek. |
+| `cek_gambar.py` | Memeriksa kondisi dan tampilan gambar. |
+| `main.py` | Menjalankan proses pengolahan dataset. |
+| `model_14.py` | Menjalankan eksperimen model pada tahap pengembangan. |
+| `model_perbaikan.py` | Melakukan pengembangan dan perbaikan model klasifikasi. |
+| `praproses_k4.py` | Berisi proses preprocessing citra pada tahap awal. |
+| `visualisasi.py` | Membuat visualisasi data dan hasil eksperimen. |
+
+### File Utama
+
+| File | Fungsi |
+|---|---|
+| `app.py` | Menjalankan aplikasi web untuk melakukan prediksi digit tulisan tangan. |
+| `preprocessing_final.py` | Melakukan preprocessing gambar sebelum digunakan untuk prediksi. |
+| `model_metadata.json` | Menyimpan informasi dan konfigurasi model. |
+| `model_mlp_final.pkl` | Menyimpan model MLP final yang digunakan aplikasi. |
+| `requirements.txt` | Berisi daftar library Python yang diperlukan. |
+| `README.md` | Dokumentasi utama proyek. |
+| `.gitignore` | Mengatur file dan folder yang tidak perlu diunggah ke repository. |
+| `templates/index.html` | Menyimpan tampilan halaman utama aplikasi web. |
+
+### Hasil Visualisasi
+
+Folder `images/` berisi beberapa hasil visualisasi yang digunakan untuk melihat dan membandingkan hasil eksperimen:
+
+- `L4_analisis_load_digits.png` – Visualisasi analisis pada dataset load_digits.
+- `L4_analisis_tulisan_sendiri.png` – Visualisasi analisis pada data tulisan tangan sendiri.
+- `Perbaikan_analisis_tulisan_sendiri.png` – Visualisasi hasil analisis setelah perbaikan.
 
 ## 10. Instalasi
 
