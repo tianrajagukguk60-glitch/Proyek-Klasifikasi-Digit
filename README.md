@@ -3,7 +3,7 @@
 
 **Proyek Artificial Intelligence – Kelompok 4**
 
-## 👥 1. Identitas Kelompok
+## 1. Identitas Kelompok
 
 | Jabatan | Nama |
 |---|---|
