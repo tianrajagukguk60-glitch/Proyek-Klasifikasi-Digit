@@ -35,7 +35,7 @@ Dokumen laporan lengkap yang berisi pembahasan proyek mulai dari latar belakang,
 
 Video demonstrasi penggunaan aplikasi klasifikasi digit tulisan tangan.
 
-[**Tonton Video Demo →**](LINK_VIDEO_DEMO)
+[**Tonton Video Demo →**](https://drive.google.com/drive/folders/1j2Yvxpgpvtns4_-TStzgZmTL3oFEBLT2?usp=drive_link)
 
 ---
 
