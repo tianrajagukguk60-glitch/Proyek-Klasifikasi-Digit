@@ -18,6 +18,12 @@
 ## 2. Dokumentasi dan Hasil Proyek
 
 Bagian ini berisi dokumentasi dan hasil pengerjaan proyek Kelompok 4.
+<img width="915" height="370" alt="image" src="https://github.com/user-attachments/assets/d4a7ca94-65af-496d-9d87-d1885ed618bb" />
+<img width="915" height="374" alt="image" src="https://github.com/user-attachments/assets/c1572bea-b074-4285-bf67-8fe834ec485f" />
+<img width="870" height="746" alt="image" src="https://github.com/user-attachments/assets/18a67356-66d1-4d0b-bcc1-a95750df8533" />
+<img width="855" height="516" alt="image" src="https://github.com/user-attachments/assets/973bfe2a-e3b4-4c76-8d86-66bb546dca2c" />
+<img width="810" height="519" alt="image" src="https://github.com/user-attachments/assets/12f78872-b328-4680-a38d-baeddc8b828c" />
+<img width="855" height="479" alt="image" src="https://github.com/user-attachments/assets/10a299bc-efc5-4c79-85a9-984e2fa955e1" />
 
 ### PPT Presentasi
 
