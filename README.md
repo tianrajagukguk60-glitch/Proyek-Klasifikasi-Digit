@@ -29,7 +29,7 @@ Materi presentasi yang menjelaskan proses pengembangan, metode, dan hasil proyek
 
 Dokumen laporan lengkap yang berisi pembahasan proyek mulai dari latar belakang, rumusan masalah, metode, proses pengerjaan, pengujian, hingga hasil.
 
-[**Baca Laporan Kelompok →**](LINK_LAPORAN)
+[**Baca Laporan Kelompok →**](https://drive.google.com/drive/folders/1gNiBCwyNY8nO29zpqH99y2XIVarC0cjK?usp=sharing)
 
 ### Video Demo
 
