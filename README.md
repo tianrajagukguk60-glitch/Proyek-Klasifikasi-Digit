@@ -24,6 +24,7 @@ Berikut isi dokumentasi dan hasil pengerjaan proyek Kelompok 4.
 <img width="855" height="516" alt="image" src="https://github.com/user-attachments/assets/973bfe2a-e3b4-4c76-8d86-66bb546dca2c" />
 <img width="810" height="519" alt="image" src="https://github.com/user-attachments/assets/12f78872-b328-4680-a38d-baeddc8b828c" />
 <img width="855" height="479" alt="image" src="https://github.com/user-attachments/assets/10a299bc-efc5-4c79-85a9-984e2fa955e1" />
+<img width="940" height="649" alt="image" src="https://github.com/user-attachments/assets/bbfa9df3-8b9d-4689-bcbe-79c6c816d8a4" />
 
 ### PPT Presentasi
 
