@@ -30,7 +30,7 @@ Berikut isi dokumentasi dan hasil pengerjaan proyek Kelompok 4.
 
 Materi presentasi yang menjelaskan proses pengembangan, metode, dan hasil proyek.
 
-[**Lihat PPT Presentasi →**](LINK_PPT)
+[**Lihat PPT Presentasi →**](https://drive.google.com/drive/folders/1oDZqq_jafrBPFd40EZFXja33eHOVDNLt)
 
 ### Laporan Kelompok
 
